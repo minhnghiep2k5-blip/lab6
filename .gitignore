@@ -1,0 +1,5 @@
+node_modules/
+.scannerwork/
+.DS_Store
+Thumbs.db
+*.log

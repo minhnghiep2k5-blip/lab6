@@ -1,0 +1,26 @@
+{
+  "name": "lab6-devops-testing",
+  "version": "1.0.0",
+  "description": "Lab 6: Kiểm thử & Phân tích Mã nguồn Tĩnh trong DevOps — Student API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:api": "newman run Student-API-Tests.json --reporters cli,json --reporter-json-export newman-report.json"
+  },
+  "keywords": [
+    "devops",
+    "testing",
+    "newman",
+    "owasp-zap",
+    "sonarqube"
+  ],
+  "author": "Nguyen Van Nghiep (DTC235180135)",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1"
+  }
+}
