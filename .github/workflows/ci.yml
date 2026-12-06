@@ -29,6 +29,7 @@ jobs:
           node server.js &
           SERVER_PID=$!
           sleep 2
+          curl -s http://localhost:3000/api/students > /dev/null
           npx newman run Student-API-Tests.json \
             --reporters cli,json \
             --reporter-json-export newman-report.json

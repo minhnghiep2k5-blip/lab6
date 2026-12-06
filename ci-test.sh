@@ -42,6 +42,7 @@ echo "  Server running (PID: $SERVER_PID)"
 
 # --- Stage 3: API Functional Test ---
 echo "[3/4] API Functional Test — Newman..."
+curl -s "$TARGET_URL/api/students" > /dev/null
 npx newman run Student-API-Tests.json \
   --reporters cli,json \
   --reporter-json-export newman-report.json \
@@ -67,8 +68,9 @@ else
 
   # Seed ZAP with key endpoints
   curl -s -x "$ZAP_URL" "$TARGET_URL/api/students" > /dev/null
+  curl -s -x "$ZAP_URL" "$TARGET_URL/api/students/SV001" > /dev/null
   curl -s -x "$ZAP_URL" "$TARGET_URL/api/debug" > /dev/null
-  curl -s -x "$ZAP_URL" "$TARGET_URL/api/search?q=test" > /dev/null
+  curl -s -x "$ZAP_URL" "$TARGET_URL/api/search?q=notfound" > /dev/null
 
   # Spider Scan
   echo "  Starting Spider scan..."
